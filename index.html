@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>AI Club | Albany Middle School</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- Sign in / Register (required before anything else) -->
+  <section id="auth" class="auth hidden">
+    <div class="card">
+      <div class="brand" style="margin-bottom:16px">AI Club<small>Albany Middle School · Dougherty County</small></div>
+      <div class="tabs"><button data-a="in" class="on">Sign in</button><button data-a="up">Register</button></div>
+      <form id="signin" class="stack">
+        <div><label class="f">School email</label><input class="input" type="email" name="email" required autocomplete="email"></div>
+        <div><label class="f">Password</label><input class="input" type="password" name="password" required autocomplete="current-password"></div>
+        <button class="btn primary" style="width:100%">Sign in</button>
+      </form>
+      <form id="signup" class="stack hidden">
+        <div><label class="f">First and last name</label><input class="input" name="full_name" required maxlength="60"></div>
+        <div><label class="f">School email</label><input class="input" type="email" name="email" required autocomplete="email"></div>
+        <div><label class="f">Password (8+ characters)</label><input class="input" type="password" name="password" required minlength="8" autocomplete="new-password"></div>
+        <div><label class="f">Grade level</label>
+          <select class="input" name="grade" required><option value="">Choose your grade</option><option value="6">6th grade</option><option value="7">7th grade</option><option value="8">8th grade</option></select></div>
+        <button class="btn primary" style="width:100%">Create account</button>
+      </form>
+      <p class="small muted" style="margin-top:14px">Teacher? <a href="teacher.html">Go to Teacher Access</a></p>
+    </div>
+  </section>
+
+  <!-- App -->
+  <div id="app" class="app hidden">
+    <nav class="side" id="side">
+      <div class="brand">AI Club<small>Albany Middle School</small></div>
+      <a class="nav" data-v="home">Home</a>
+      <a class="nav" data-v="classes">Classes <span class="badge hidden" id="b-classes"></span></a>
+      <a class="nav" data-v="ide">Code Lab</a>
+      <a class="nav" data-v="chat">Club Chat</a>
+      <a class="nav" data-v="messages">Messages <span class="badge hidden" id="b-msgs"></span></a>
+      <div class="foot"><div id="me-name"></div><div id="me-grade"></div><a href="#" id="signout">Sign out</a></div>
+    </nav>
+    <main class="main">
+      <button class="btn sm menu-btn" onclick="document.getElementById('side').classList.toggle('open')">Menu</button>
+      <div id="assist-banner" class="banner hidden"></div>
+      <div id="view"></div>
+    </main>
+  </div>
+
+  <!-- Locked / banned screen -->
+  <div id="lock" class="overlay hidden"><div><h2 id="lock-title">Locked</h2><p id="lock-text"></p></div></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="config.js"></script>
+  <script src="common.js"></script>
+  <script src="student.js"></script>
+</body>
+</html>

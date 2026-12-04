@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>AI Club Teacher Access | Albany Middle School</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <section id="auth" class="auth hidden">
+    <div class="card">
+      <div class="brand" style="margin-bottom:16px">AI Club · Teacher Access<small>Albany Middle School · Dougherty County</small></div>
+      <form id="tpw" class="stack">
+        <p class="small">Enter the 32-character teacher password to open the teacher portal.</p>
+        <div><label class="f">Teacher password</label><input class="input" type="password" name="code" required minlength="32" maxlength="32" autocomplete="off"></div>
+        <button class="btn primary" style="width:100%">Open teacher portal</button>
+      </form>
+      <p class="small muted" style="margin-top:14px"><a href="index.html">Student site</a></p>
+    </div>
+  </section>
+
+  <div id="app" class="app hidden">
+    <nav class="side" id="side">
+      <div class="brand">AI Club<small>Teacher Portal</small></div>
+      <a class="nav" data-v="home">Home <span class="badge hidden" id="b-notif"></span></a>
+      <a class="nav" data-v="classes">Classes</a>
+      <a class="nav" data-v="students">Students</a>
+      <a class="nav" data-v="live">Live Dashboard <span class="chip ok hidden" id="b-live" style="margin-left:auto"></span></a>
+      <a class="nav" data-v="chat">Club Chat</a>
+      <a class="nav" data-v="messages">Messages <span class="badge hidden" id="b-msgs"></span></a>
+      <a class="nav" data-v="teachers">Teacher Room</a>
+      <div class="foot"><div id="me-name"></div><a href="#" id="signout">Sign out</a></div>
+    </nav>
+    <main class="main">
+      <button class="btn sm menu-btn" onclick="document.getElementById('side').classList.toggle('open')">Menu</button>
+      <div id="view"></div>
+    </main>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="config.js"></script>
+  <script src="common.js"></script>
+  <script src="teacher.js"></script>
+</body>
+</html>
